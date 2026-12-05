@@ -1,0 +1,198 @@
+{
+  "name": "node-overlap-01",
+  "description": "32Gi 节点：kubelet Allocatable 与 capacity-reserved 完全对齐，但 eviction 底线未计入调度上限，Pod requests 被填满到 kubelet Allocatable，cgroup 已进入压力",
+  "capacity": {
+    "cpu": "8",
+    "memory": "32Gi",
+    "hugepages-2Mi": "4Gi",
+    "hugepages-1Gi": "2Gi",
+    "ephemeral-storage": "100Gi",
+    "pods": "110"
+  },
+  "allocatable": {
+    "cpu": "7",
+    "memory": "24Gi",
+    "hugepages-2Mi": "4Gi",
+    "hugepages-1Gi": "2Gi",
+    "ephemeral-storage": "98Gi",
+    "pods": "110"
+  },
+  "kubeReserved": {
+    "cpu": "500m",
+    "memory": "4Gi",
+    "ephemeral-storage": "1Gi"
+  },
+  "systemReserved": {
+    "cpu": "500m",
+    "memory": "4Gi",
+    "ephemeral-storage": "1Gi"
+  },
+  "evictionHard": {
+    "memory.available": "2Gi",
+    "nodefs.available": "10Gi",
+    "nodefs.inodesFree": "5%",
+    "imagefs.available": "15Gi",
+    "imagefs.inodesFree": "5%",
+    "pid.available": "2000"
+  },
+  "cgroup": {
+    "cpu": { "usage": "7.6" },
+    "memory": {
+      "capacity": "32Gi",
+      "usage": "30.1Gi",
+      "workingSet": "29.6Gi",
+      "available": "1.8Gi"
+    },
+    "nodefs": {
+      "capacity": "100Gi",
+      "available": "8Gi",
+      "used": "92Gi",
+      "inodesTotal": "1000000",
+      "inodesFree": "42000"
+    },
+    "imagefs": {
+      "capacity": "80Gi",
+      "available": "14Gi",
+      "used": "66Gi",
+      "inodesTotal": "500000",
+      "inodesFree": "23000"
+    },
+    "pid": { "max": "32768", "current": "28000", "available": "4768" },
+    "hugepages": {
+      "hugepages-2Mi": { "capacity": "4Gi", "usage": "2Gi", "available": "2Gi" },
+      "hugepages-1Gi": { "capacity": "2Gi", "usage": "1Gi", "available": "1Gi" }
+    },
+    "pressure": { "memory": true, "disk": true, "pid": false }
+  },
+  "pods": [
+    {
+      "name": "coredns-6d8c",
+      "namespace": "kube-system",
+      "qosClass": "Guaranteed",
+      "priorityClassName": "system-cluster-critical",
+      "priority": 2000000000,
+      "requests": { "cpu": "100m", "memory": "128Mi" },
+      "limits": { "cpu": "100m", "memory": "128Mi" },
+      "usage": { "cpu": "20m", "memory": "90Mi" }
+    },
+    {
+      "name": "kube-proxy-abc",
+      "namespace": "kube-system",
+      "qosClass": "Guaranteed",
+      "priorityClassName": "system-node-critical",
+      "priority": 2000001000,
+      "requests": { "cpu": "100m", "memory": "64Mi" },
+      "limits": { "cpu": "100m", "memory": "64Mi" },
+      "usage": { "cpu": "15m", "memory": "40Mi" }
+    },
+    {
+      "name": "node-exporter",
+      "namespace": "monitoring",
+      "qosClass": "Guaranteed",
+      "priorityClassName": "system-node-critical",
+      "priority": 2000000000,
+      "requests": { "cpu": "50m", "memory": "64Mi" },
+      "limits": { "cpu": "50m", "memory": "64Mi" },
+      "usage": { "cpu": "10m", "memory": "58Mi" }
+    },
+    {
+      "name": "order-api-7d9f",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "priority": 100000,
+      "requests": { "cpu": "2", "memory": "4Gi", "ephemeral-storage": "2Gi" },
+      "limits": { "cpu": "2", "memory": "4Gi", "ephemeral-storage": "2Gi" },
+      "usage": { "cpu": "1.2", "memory": "3800Mi", "ephemeral-storage": "1.8Gi" }
+    },
+    {
+      "name": "payment-worker-6b8c",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "priority": 90000,
+      "requests": { "cpu": "500m", "memory": "2Gi", "ephemeral-storage": "1Gi" },
+      "limits": { "cpu": "500m", "memory": "2Gi", "ephemeral-storage": "1Gi" },
+      "usage": { "cpu": "300m", "memory": "1900Mi", "ephemeral-storage": "900Mi" }
+    },
+    {
+      "name": "inventory-sync-3f2a",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "priority": 80000,
+      "requests": { "cpu": "500m", "memory": "2Gi", "ephemeral-storage": "1Gi" },
+      "limits": { "cpu": "500m", "memory": "2Gi", "ephemeral-storage": "1Gi" },
+      "usage": { "cpu": "200m", "memory": "1850Mi", "ephemeral-storage": "800Mi" }
+    },
+    {
+      "name": "order-db-proxy-9c1d",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "priority": 95000,
+      "requests": { "cpu": "500m", "memory": "2Gi", "hugepages-1Gi": "1Gi", "ephemeral-storage": "2Gi" },
+      "limits": { "cpu": "500m", "memory": "2Gi", "hugepages-1Gi": "1Gi", "ephemeral-storage": "2Gi" },
+      "usage": { "cpu": "350m", "memory": "1950Mi", "hugepages-1Gi": "1Gi", "ephemeral-storage": "1.6Gi" }
+    },
+    {
+      "name": "cache-redis-5e77",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "priority": 70000,
+      "requests": { "cpu": "250m", "memory": "1280Mi", "ephemeral-storage": "512Mi" },
+      "limits": { "cpu": "250m", "memory": "1280Mi", "ephemeral-storage": "512Mi" },
+      "usage": { "cpu": "150m", "memory": "1180Mi", "ephemeral-storage": "400Mi" }
+    },
+    {
+      "name": "search-query-5f2a",
+      "namespace": "stage",
+      "qosClass": "Burstable",
+      "priority": 5000,
+      "requests": { "cpu": "1000m", "memory": "4Gi", "ephemeral-storage": "12Gi" },
+      "limits": { "cpu": "4", "memory": "12Gi", "ephemeral-storage": "20Gi" },
+      "usage": { "cpu": "1.4", "memory": "4600Mi", "ephemeral-storage": "11Gi" }
+    },
+    {
+      "name": "report-worker-8a41",
+      "namespace": "stage",
+      "qosClass": "Burstable",
+      "priority": 4000,
+      "requests": { "cpu": "500m", "memory": "3Gi", "ephemeral-storage": "8Gi" },
+      "limits": { "cpu": "2", "memory": "8Gi", "ephemeral-storage": "12Gi" },
+      "usage": { "cpu": "600m", "memory": "3000Mi", "ephemeral-storage": "7Gi" }
+    },
+    {
+      "name": "log-collector-2b90",
+      "namespace": "dev",
+      "qosClass": "Burstable",
+      "priority": 1000,
+      "requests": { "cpu": "100m", "memory": "512Mi", "ephemeral-storage": "2Gi" },
+      "limits": { "cpu": "1", "memory": "4Gi", "ephemeral-storage": "8Gi" },
+      "usage": { "cpu": "120m", "memory": "1200Mi", "ephemeral-storage": "1.8Gi" }
+    },
+    {
+      "name": "frontend-77c3",
+      "namespace": "web",
+      "qosClass": "Burstable",
+      "priority": 6000,
+      "requests": { "cpu": "400m", "memory": "1Gi", "ephemeral-storage": "1Gi" },
+      "limits": { "cpu": "1", "memory": "2Gi", "ephemeral-storage": "2Gi" },
+      "usage": { "cpu": "250m", "memory": "1100Mi", "ephemeral-storage": "800Mi" }
+    },
+    {
+      "name": "ml-trainer-0d1e",
+      "namespace": "stage",
+      "qosClass": "Burstable",
+      "priority": 3000,
+      "requests": { "cpu": "1000m", "memory": "4Gi", "hugepages-2Mi": "2Gi", "ephemeral-storage": "60Gi" },
+      "limits": { "cpu": "4", "memory": "16Gi", "hugepages-2Mi": "2Gi", "ephemeral-storage": "80Gi" },
+      "usage": { "cpu": "1.6", "memory": "5200Mi", "hugepages-2Mi": "2Gi", "ephemeral-storage": "55Gi" }
+    },
+    {
+      "name": "etl-job-batch-0",
+      "namespace": "batch",
+      "qosClass": "BestEffort",
+      "priority": 100,
+      "requests": {},
+      "limits": {},
+      "usage": { "cpu": "1.0", "memory": "1500Mi", "ephemeral-storage": "24Gi" }
+    }
+  ]
+}

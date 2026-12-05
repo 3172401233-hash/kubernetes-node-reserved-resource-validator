@@ -1,0 +1,86 @@
+{
+  "name": "node-healthy-01",
+  "description": "配置自洽、Pod  requests 远低于真实 Allocatable、cgroup 无压力的对照节点",
+  "capacity": {
+    "cpu": "16",
+    "memory": "16Gi",
+    "ephemeral-storage": "100Gi",
+    "hugepages-2Mi": "2Gi",
+    "pods": "110"
+  },
+  "allocatable": {
+    "cpu": "15.5",
+    "memory": "15Gi",
+    "ephemeral-storage": "98Gi",
+    "hugepages-2Mi": "2Gi",
+    "pods": "110"
+  },
+  "kubeReserved": { "cpu": "250m", "memory": "512Mi", "ephemeral-storage": "1Gi" },
+  "systemReserved": { "cpu": "250m", "memory": "512Mi", "ephemeral-storage": "1Gi" },
+  "evictionHard": {
+    "memory.available": "512Mi",
+    "nodefs.available": "10%",
+    "nodefs.inodesFree": "5%",
+    "imagefs.available": "15%",
+    "imagefs.inodesFree": "5%",
+    "pid.available": "1000"
+  },
+  "cgroup": {
+    "cpu": { "usage": "6.2" },
+    "memory": {
+      "capacity": "16Gi",
+      "usage": "7.4Gi",
+      "workingSet": "7.1Gi",
+      "available": "8.6Gi"
+    },
+    "nodefs": {
+      "capacity": "100Gi",
+      "available": "42Gi",
+      "used": "58Gi",
+      "inodesTotal": "1000000",
+      "inodesFree": "820000"
+    },
+    "imagefs": {
+      "capacity": "80Gi",
+      "available": "30Gi",
+      "used": "50Gi",
+      "inodesTotal": "500000",
+      "inodesFree": "430000"
+    },
+    "pid": { "max": "32768", "current": "12000", "available": "20768" },
+    "pressure": { "memory": false, "disk": false, "pid": false }
+  },
+  "pods": [
+    {
+      "name": "api",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "requests": { "cpu": "2", "memory": "2Gi" },
+      "limits": { "cpu": "2", "memory": "2Gi" },
+      "usage": { "cpu": "1.8", "memory": "1.9Gi" }
+    },
+    {
+      "name": "cache",
+      "namespace": "prod",
+      "qosClass": "Burstable",
+      "requests": { "cpu": "1", "memory": "2Gi" },
+      "limits": { "cpu": "4", "memory": "6Gi" },
+      "usage": { "cpu": "1.2", "memory": "2.4Gi" }
+    },
+    {
+      "name": "logger",
+      "namespace": "batch",
+      "qosClass": "BestEffort",
+      "usage": { "cpu": "0.4", "memory": "600Mi" }
+    },
+    {
+      "name": "coredns",
+      "namespace": "kube-system",
+      "qosClass": "Guaranteed",
+      "priorityClassName": "system-cluster-critical",
+      "requests": { "cpu": "100m", "memory": "128Mi" },
+      "limits": { "cpu": "100m", "memory": "128Mi" },
+      "usage": { "cpu": "80m", "memory": "90Mi" }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "node-bad-thresholds",
+  "description": "故意包含错误单位、越界百分比、超过文件系统容量和负数阈值的快照",
+  "capacity": {
+    "cpu": "4",
+    "memory": "8Gi",
+    "ephemeral-storage": "50Gi",
+    "pods": "60"
+  },
+  "kubeReserved": { "cpu": "250m", "memory": "512Mi", "ephemeral-storage": "1Gi" },
+  "systemReserved": { "cpu": "250m", "memory": "512Mi", "ephemeral-storage": "1Gi" },
+  "evictionHard": {
+    "memory.available": "16GB",
+    "nodefs.available": "120%",
+    "imagefs.available": "60Gi",
+    "pid.available": "-10"
+  },
+  "cgroup": {
+    "nodefs": {
+      "capacity": "50Gi",
+      "available": "20Gi",
+      "inodesTotal": "500000",
+      "inodesFree": "200000"
+    },
+    "imagefs": {
+      "capacity": "40Gi",
+      "available": "12Gi",
+      "inodesTotal": "400000",
+      "inodesFree": "100000"
+    },
+    "pid": { "max": "32768", "current": "10000", "available": "22768" }
+  },
+  "pods": [
+    {
+      "name": "api",
+      "namespace": "prod",
+      "qosClass": "Guaranteed",
+      "requests": { "cpu": "1", "memory": "2Gi" },
+      "limits": { "cpu": "1", "memory": "2Gi" },
+      "usage": { "cpu": "0.9", "memory": "1.8Gi" }
+    },
+    {
+      "name": "worker",
+      "namespace": "batch",
+      "qosClass": "BestEffort",
+      "usage": { "memory": "1Gi" }
+    }
+  ]
+}

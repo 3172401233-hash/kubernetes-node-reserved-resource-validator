@@ -1,0 +1,21 @@
+{
+  "name": "kubernetes-node-reserved-resource-validator",
+  "version": "1.0.0",
+  "description": "离线校验 Kubernetes 节点容量、system-reserved/kube-reserved 与 eviction-hard 重叠，计算真实 Allocatable、超额分配与恢复顺序（纯本地快照分析，不连接节点）",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "knrv": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "analyze": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "license": "MIT"
+}
